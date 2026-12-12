@@ -1,5 +1,5 @@
+const { NotFoundError } = require("../utils/error");
+
 module.exports = function notFound(req, res, next) {
-  const error = new Error(`Route not found: ${req.method} ${req.originalUrl}`);
-  error.status = 404;
-  next(error);
+  next(new NotFoundError(`Route not found: ${req.method} ${req.originalUrl}`));
 };

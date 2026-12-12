@@ -9,6 +9,7 @@ const errorMiddleware = require("./src/middleware/error.middleware");
 const notFoundMiddleware = require("./src/middleware/notFound");
 const reqMiddleware = require("./src/middleware/req.middleware");
 const authRoutes = require('./src/routes/auth.route')
+const userRoutes = require('./src/routes/user.route')
 const app = express();
 
 app.disable("x-powered-by");
@@ -18,6 +19,7 @@ app.use(express.json());
 app.use(cookieParser());
 app.use(reqMiddleware);
 app.use("/api/v1/auth", authRoutes)
+app.use("/api/v1/user", userRoutes)
 
 app.get("/", (req, res) => {
   res.json({ message: `${config.serviceName} is running` });
