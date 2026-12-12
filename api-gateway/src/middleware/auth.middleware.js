@@ -1,6 +1,6 @@
 const jwt = require('jsonwebtoken');
 const { config } = require('../config');
-const { UnauthorizedError } = require('../utils/error');
+const { UnauthorizedError } = require('../utils/error.js');
 const logger = require('../config/logger');
 
 /**

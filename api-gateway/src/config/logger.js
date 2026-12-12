@@ -6,8 +6,11 @@ const logger = winston.createLogger({
      defaultMeta: {service: config.SERVICE_NAME},
      format: winston.format.combine(
           winston.format.timestamp(),
-          winston.format.printf(({level, message, timestamp, service}) =>{
-               return `[${timestamp}] [${level}] [${service}]: ${message}`
+          winston.format.printf(({level, message, timestamp, service, ...details}) =>{
+               const metadata = Object.keys(details).length
+                    ? ` ${JSON.stringify(details)}`
+                    : "";
+               return `[${timestamp}] [${level}] [${service}]: ${message}${metadata}`
           })
      ),
      transports: [new winston.transports.Console()]
