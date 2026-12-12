@@ -1,10 +1,11 @@
 # IRCTC backend microservices
 
-This repository contains four independently deployable Node.js services at
-the repository root:
+This repository contains independently deployable Node.js services at the
+repository root. The core HTTP services include:
 
 | Service | Local port | Responsibility |
 | --- | ---: | --- |
+| API Gateway | 3000 | Public HTTP entry point; upstream routes are not configured yet |
 | User | 3001 | User profiles and accounts |
 | Booking | 3002 | Reservations and booking lifecycle |
 | Payment | 3003 | Payment orchestration and provider integration |
@@ -27,11 +28,24 @@ npm install --prefix payment-service
 npm install --prefix search-service
 ```
 
-Start one service with its root script, for example `npm run dev:user`, or run
-all four containers with:
+For the API Gateway, run:
 
 ```sh
-docker compose up --build
+cd api-gateway
+npm install
+```
+
+Start a service with its own scripts, for example:
+
+```sh
+cd api-gateway
+npm run dev
+```
+
+Start the local infrastructure defined in Docker Compose with:
+
+```sh
+docker compose up -d
 ```
 
 The service health endpoints are `/health`; `/api` returns the service's

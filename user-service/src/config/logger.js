@@ -38,6 +38,9 @@ const winstonLogger = winston.createLogger({
 });
 
 module.exports = {
+  debug(message, context) {
+    log("debug", message, context);
+  },
   info(message, context) {
     log("info", message, context);
   },
